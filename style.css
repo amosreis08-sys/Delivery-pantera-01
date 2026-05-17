@@ -1,0 +1,555 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root {
+    --pink: #e8007d;
+    --pink-bright: #ff1493;
+    --pink-dark: #9e0050;
+    --pink-glow: rgba(232,0,125,0.35);
+    --bg: #0a0008;
+    --card-bg: #15000f;
+    --card-border: #2a0020;
+    --text: #ffffff;
+    --text-muted: #cc99bb;
+    --yellow: #ffd700;
+    --red: #ff3333;
+    --green: #00e676;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: radial-gradient(ellipse at 50% 30%, #3d0030 0%, #1a0015 40%, var(--bg) 100%);
+    padding: 40px 20px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(circle at 50% 0%, rgba(232,0,125,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .logo-circle {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--pink);
+    margin: 0 auto 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3d0030, #1a0010);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    letter-spacing: 2px;
+    text-shadow: 0 0 30px var(--pink-glow);
+    line-height: 1;
+  }
+  .hero-sub {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin: 6px 0 14px;
+    font-weight: 700;
+  }
+  .hero-divider {
+    display: flex; align-items: center; gap: 8px;
+    justify-content: center; margin-bottom: 14px;
+  }
+  .hero-divider span { height: 1px; width: 40px; background: var(--pink); opacity:.5; }
+
+  .info-bar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; align-items: center;
+  }
+  .info-chip {
+    background: rgba(232,0,125,0.12);
+    border: 1px solid rgba(232,0,125,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .rating-chip {
+    background: var(--yellow);
+    color: #000;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .admin-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .admin-btn:hover { border-color: var(--pink); color: var(--pink); }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,0,8,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .nav-tabs {
+    display: flex; gap: 6px;
+    overflow-x: auto; padding: 10px 16px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: #fff;
+    box-shadow: 0 0 12px var(--pink-glow);
+  }
+  .tab-btn:not(.active):hover {
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 20px 16px 100px; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-count {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .section-divider {
+    width: 3px; height: 28px;
+    background: var(--pink);
+    border-radius: 2px;
+    margin-right: 2px;
+    box-shadow: 0 0 8px var(--pink-glow);
+    display: inline-block;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+    position: relative;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--pink);
+    box-shadow: 0 8px 24px rgba(232,0,125,0.2);
+  }
+  .card-img {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #1a0015, #2a0020);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-img img { width:100%; height:100%; object-fit:cover; }
+
+  .badge-oferta {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(232,0,125,0.5);
+    z-index: 2;
+  }
+
+  .card-body { padding: 10px 11px 12px; }
+  .card-name {
+    font-weight: 800;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .card-serves {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .card-price-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .price-current {
+    color: var(--pink);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .price-old {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    text-decoration: line-through;
+  }
+  .price-from {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+  .cart-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.7);
+    display: none; align-items: flex-end;
+  }
+  .cart-overlay.open { display: flex; }
+  .cart-panel {
+    width: 100%; max-height: 80vh;
+    background: #120010;
+    border-top: 2px solid var(--pink);
+    border-radius: 20px 20px 0 0;
+    padding: 20px 16px 30px;
+    overflow-y: auto;
+    animation: slideUp .3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .cart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .cart-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 2px;
+  }
+  .cart-close {
+    background: rgba(255,255,255,0.1);
+    border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 50%;
+    cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-empty {
+    text-align: center; padding: 30px 0;
+    color: var(--text-muted); font-size: 0.9rem;
+  }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--card-border);
+  }
+  .cart-item-name { font-weight: 700; font-size: 0.85rem; }
+  .cart-item-price { color: var(--pink); font-weight: 800; font-size: 0.85rem; }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .qty-btn {
+    background: var(--pink); border: none; color: #fff;
+    width: 24px; height: 24px; border-radius: 50%;
+    cursor: pointer; font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-total-row {
+    display: flex; justify-content: space-between;
+    margin: 16px 0 10px;
+    font-weight: 800; font-size: 1rem;
+  }
+  .btn-whatsapp {
+    width: 100%; padding: 14px;
+    background: #25d366;
+    border: none; border-radius: 12px;
+    color: #fff; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background .2s;
+  }
+  .btn-whatsapp:hover { background: #1ebe5a; }
+
+  /* ── ADMIN MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 400;
+    background: rgba(0,0,0,0.85);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #120010;
+    border: 1px solid var(--pink);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%; max-width: 360px;
+  }
+  .modal h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .modal input {
+    width: 100%; padding: 10px 14px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--card-border);
+    border-radius: 8px; color: #fff;
+    font-family: 'Nunito', sans-serif; font-size: 0.9rem;
+    margin-bottom: 12px; outline: none;
+  }
+  .modal input:focus { border-color: var(--pink); }
+  .modal-btns { display: flex; gap: 10px; }
+  .btn-primary {
+    flex:1; padding: 10px;
+    background: var(--pink); border: none; border-radius: 8px;
+    color: #fff; font-family: 'Nunito', sans-serif;
+    font-weight: 800; cursor: pointer;
+  }
+  .btn-secondary {
+    flex:1; padding: 10px;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--card-border); border-radius: 8px;
+    color: var(--text-muted); font-family: 'Nunito', sans-serif;
+    font-weight: 700; cursor: pointer;
+  }
+  .modal-error { color: var(--red); font-size: 0.78rem; margin-bottom: 10px; display: none; }
+
+  /* ── ADMIN PANEL ── */
+  .admin-section { display: none; }
+  .admin-section.active { display: block; }
+  .admin-bar {
+    background: rgba(232,0,125,0.1);
+    border: 1px solid rgba(232,0,125,0.3);
+    border-radius: 10px; padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .btn-logout {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 6px 12px;
+    color: var(--text-muted); font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem; cursor: pointer;
+  }
+
+  /* whatsapp info */
+  .whatsapp-info {
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 0.78rem; color: #aaa;
+    margin-bottom: 16px;
+  }
+  .whatsapp-info strong { color: #25d366; }
+
+  /* ── LOGO ANIMATION ── */
+  @keyframes logoPulse {
+    0%   { box-shadow: 0 0 18px var(--pink-glow), 0 0 40px rgba(232,0,125,0.1); transform: scale(1); }
+    50%  { box-shadow: 0 0 35px rgba(232,0,125,0.7), 0 0 70px rgba(232,0,125,0.25); transform: scale(1.05); }
+    100% { box-shadow: 0 0 18px var(--pink-glow), 0 0 40px rgba(232,0,125,0.1); transform: scale(1); }
+  }
+  @keyframes logoSpin {
+    0%   { transform: scale(1) rotate(0deg); }
+    10%  { transform: scale(1.08) rotate(-4deg); }
+    20%  { transform: scale(1.08) rotate(4deg); }
+    30%  { transform: scale(1.08) rotate(-3deg); }
+    40%  { transform: scale(1.08) rotate(3deg); }
+    50%  { transform: scale(1.05) rotate(0deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .logo-circle {
+    animation: logoPulse 2.8s ease-in-out infinite;
+    cursor: pointer;
+  }
+  .logo-circle:hover {
+    animation: logoSpin 0.7s ease forwards;
+  }
+
+  /* ── WA FAB ── */
+  .wa-fab {
+    position: fixed; bottom: 24px; right: 20px; z-index: 9999;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: #25d366;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.55);
+    transition: transform .2s, box-shadow .2s;
+    animation: waPop 3s ease-in-out infinite;
+    cursor: pointer;
+    pointer-events: all;
+  }
+  .wa-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.7); }
+  @keyframes waPop {
+    0%, 90%, 100% { transform: scale(1); }
+    95% { transform: scale(1.12); }
+  }
+
+  .ifood-fab {
+    position: fixed; bottom: 24px; right: 96px; z-index: 9999;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: #ea1d2c;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(234,29,44,0.55);
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+    pointer-events: all;
+    animation: ifoodPop 3.4s ease-in-out infinite;
+  }
+  .ifood-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(234,29,44,0.7); }
+  @keyframes ifoodPop {
+    0%, 90%, 100% { transform: scale(1); }
+    95% { transform: scale(1.12); }
+  }
+
+  @media(min-width:500px) {
+    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  }
+
+  /* ── ADMIN PANEL ── */
+  .adm-block {
+    background: #15000f;
+    border: 1px solid #2a0020;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .adm-block-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: var(--pink);
+  }
+  .adm-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .adm-input {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid #3a0030;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    margin-bottom: 10px;
+  }
+  .adm-input:focus { border-color: var(--pink); }
+  .adm-input option { background: #1a0015; color: #fff; }
+  .adm-btn-save {
+    width: 100%;
+    padding: 11px;
+    background: var(--pink);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background .2s;
+  }
+  .adm-btn-save:hover { background: var(--pink-bright); }
+  .adm-btn-cancel {
+    padding: 11px 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid #3a0030;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .adm-product-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #2a0020;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .adm-product-info { flex: 1; }
+  .adm-product-name { font-weight: 800; font-size: 0.85rem; }
+  .adm-product-meta { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+  .adm-product-price { color: var(--pink); font-weight: 800; font-size: 0.85rem; }
+  .adm-product-btns { display: flex; gap: 6px; }
+  .adm-edit-btn {
+    background: rgba(232,0,125,0.15);
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
+  .adm-del-btn {
+    background: rgba(255,51,51,0.12);
+    border: 1px solid #ff3333;
+    color: #ff3333;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
+  .adm-empty { text-align:center; color: var(--text-muted); font-size:0.85rem; padding: 20px 0; }
